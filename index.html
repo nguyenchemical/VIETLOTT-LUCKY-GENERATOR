@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vietlott Lucky App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f0f2f5; user-select: none; -webkit-tap-highlight-color: transparent; font-family: sans-serif; }
+        .ball { animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+        @keyframes popUp { 0% { transform: scale(0.5) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .gradient-red { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .gradient-gold { background: linear-gradient(135deg, #f7971e, #ffd200); color: #000 !important; }
+        .gradient-blue { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-red-600 text-white p-5 text-center shadow-md"><h1 class="text-xl font-black italic">VIETLOTT LUCKY</h1></header>
+    <main class="flex-1 p-4 max-w-md mx-auto w-full flex flex-col gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-xl flex flex-col items-center min-h-[200px] justify-center">
+            <div id="balls-display" class="flex flex-wrap justify-center gap-3"></div>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+            <button onclick="gen('mega')" class="gradient-red text-white p-4 rounded-2xl font-bold italic shadow-lg">MEGA 6/45</button>
+            <button onclick="gen('power')" class="gradient-gold text-white p-4 rounded-2xl font-bold italic shadow-lg">POWER 6/55</button>
+        </div>
+    </main>
+    <script>
+        function gen(t) {
+            const d = document.getElementById('balls-display');
+            d.innerHTML = '';
+            let n = t==='mega' ? get(6,45) : get(6,55);
+            n.forEach((v, i) => {
+                const b = document.createElement('div');
+                b.className = 'ball ' + (t==='mega'?'gradient-red':'gradient-gold') + ' w-12 h-12 rounded-full flex items-center justify-center text-white font-bold shadow-md';
+                b.style.animationDelay = (i*0.1)+'s';
+                b.innerText = v < 10 ? '0'+v : v;
+                d.appendChild(b);
+            });
+        }
+        function get(c, m) {
+            let a = [];
+            while(a.length < c) {
+                let r = Math.floor(Math.random() * m) + 1;
+                if(!a.includes(r)) a.push(r);
+            }
+            return a.sort((x, y) => x - y);
+        }
+    </script>
+</body>
+</html>
